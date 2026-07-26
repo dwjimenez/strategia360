@@ -64,15 +64,39 @@ namespace  Strategia.Service.Api.Repositories
                 }
 
                 visita.IdCiudadano = ciudadanoActual.IdCiudadano;
+                var fechaVisita = (visita.FechaVisita ?? DateTime.Now).Date;
 
-                await _Context.Visita.AddAsync(visita);
-                await _Context.SaveChangesAsync();
+                var visitaActual = await _Context.Visita
+                    .Include(x => x.VisitaIntencionVoto)
+                    .FirstOrDefaultAsync(x => x.IdCiudadano == ciudadanoActual.IdCiudadano
+                        && x.FechaVisita.HasValue
+                        && x.FechaVisita.Value.Date == fechaVisita);
+
+                if (visitaActual == null)
+                {
+                    await _Context.Visita.AddAsync(visita);
+                    await _Context.SaveChangesAsync();
+                    visitaActual = visita;
+                }
+                else
+                {
+                    visita.IdVisita = visitaActual.IdVisita;
+                    visita.IdCiudadano = visitaActual.IdCiudadano;
+                    _Context.Entry(visitaActual).CurrentValues.SetValues(visita);
+                    await _Context.SaveChangesAsync();
+                }
+
+                if (visitaActual.VisitaIntencionVoto?.Any() == true)
+                {
+                    _Context.VisitaIntencionVoto.RemoveRange(visitaActual.VisitaIntencionVoto);
+                    await _Context.SaveChangesAsync();
+                }
 
                 if (visitaIntencionesVoto?.Any() == true)
                 {
                     foreach (var item in visitaIntencionesVoto)
                     {
-                        item.IdVisita = visita.IdVisita;
+                        item.IdVisita = visitaActual.IdVisita;
                     }
 
                     await _Context.VisitaIntencionVoto.AddRangeAsync(visitaIntencionesVoto);
@@ -81,7 +105,7 @@ namespace  Strategia.Service.Api.Repositories
 
                 await transaction.CommitAsync();
 
-                return visita;
+                return visitaActual;
             }
             catch
             {
@@ -197,6 +221,90 @@ namespace  Strategia.Service.Api.Repositories
                     && (includeInactive || x.Activo != false))
                 .OrderByDescending(x => x.FechaVisita)
                 .ToListAsync();
+        }
+
+        public async Task<List<Visita>> GetVisitsByFiltersAsync(
+            string tienda,
+            string ciudad,
+            string codigoDignidad,
+            DateTime fechaDesde,
+            DateTime fechaHasta,
+            List<string>? codigosUsuario,
+            List<string>? codigosCenturia,
+            List<string>? codigosTerritorio,
+            bool includeInactive)
+        {
+            var tiendaNormalizada = tienda.Trim().ToUpper();
+            var ciudadNormalizada = ciudad.Trim().ToUpper();
+            var codigoDignidadNormalizado = codigoDignidad.Trim().ToUpper();
+            var fechaInicio = fechaDesde.Date;
+            var fechaFinExclusiva = fechaHasta.Date.AddDays(1);
+
+            var codigosUsuarioNormalizados = NormalizeFilterValues(codigosUsuario);
+            var codigosCenturiaNormalizados = NormalizeFilterValues(codigosCenturia);
+            var codigosTerritorioNormalizados = NormalizeFilterValues(codigosTerritorio);
+
+            var query = _Context.Visita
+                .AsNoTracking()
+                .Include(x => x.IdCiudadanoNavigation)
+                .Include(x => x.VisitaIntencionVoto)
+                .Where(x => x.Tienda != null
+                    && x.Ciudad != null
+                    && x.Tienda.Trim().ToUpper() == tiendaNormalizada
+                    && x.Ciudad.Trim().ToUpper() == ciudadNormalizada
+                    && x.FechaVisita >= fechaInicio
+                    && x.FechaVisita < fechaFinExclusiva
+                    && (includeInactive || x.Activo != false)
+                    && (includeInactive || x.IdCiudadanoNavigation.Activo != false)
+                    && x.VisitaIntencionVoto.Any(iv =>
+                        iv.CodigoDignidad != null
+                        && iv.CodigoDignidad.Trim().ToUpper() == codigoDignidadNormalizado));
+
+            if (codigosUsuarioNormalizados.Count > 0)
+            {
+                query = query.Where(x => x.CodigoUsuario != null
+                    && codigosUsuarioNormalizados.Contains(x.CodigoUsuario.Trim().ToUpper()));
+            }
+
+            if (codigosTerritorioNormalizados.Count > 0)
+            {
+                query = query.Where(x => x.CodigoTerritorio != null
+                    && codigosTerritorioNormalizados.Contains(x.CodigoTerritorio.Trim().ToUpper()));
+            }
+            else if (codigosCenturiaNormalizados.Count > 0)
+            {
+                query = query.Where(x => x.CodigoCenturia != null
+                    && codigosCenturiaNormalizados.Contains(x.CodigoCenturia.Trim().ToUpper()));
+            }
+
+            var visitas = await query
+                .OrderByDescending(x => x.FechaVisita)
+                .ThenByDescending(x => x.IdVisita)
+                .ToListAsync();
+
+            foreach (var visita in visitas)
+            {
+                visita.VisitaIntencionVoto = visita.VisitaIntencionVoto
+                    .Where(x => x.CodigoDignidad != null
+                        && x.CodigoDignidad.Trim().ToUpper() == codigoDignidadNormalizado)
+                    .ToList();
+            }
+
+            return visitas;
+        }
+
+        private static List<string> NormalizeFilterValues(List<string>? values)
+        {
+            if (values == null || values.Count == 0)
+            {
+                return new List<string>();
+            }
+
+            return values
+                .Where(x => !string.IsNullOrWhiteSpace(x))
+                .Select(x => x.Trim().ToUpper())
+                .Distinct()
+                .ToList();
         }
 
         private static double CalculateDistanceInMeters(double lat1, double lon1, double lat2, double lon2)

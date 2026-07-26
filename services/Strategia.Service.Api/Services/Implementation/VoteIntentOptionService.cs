@@ -19,5 +19,16 @@ namespace  Strategia.Service.Api.Services
 
             return await _intencionVotoOpcionRepository.GetByStoreAsync(tienda, includeInactive);
         }
+
+        public async Task<List<VoteIntentOptionGroupDto>> GetByStoreAndCityAsync(string tienda, string ciudad, bool includeInactive)
+        {
+            if (string.IsNullOrWhiteSpace(tienda))
+                throw new Exception("La tienda es obligatoria.");
+
+            if (string.IsNullOrWhiteSpace(ciudad))
+                throw new Exception("La ciudad es obligatoria.");
+
+            return await _intencionVotoOpcionRepository.GetByStoreAndCityAsync(tienda, ciudad, includeInactive);
+        }
     }
 }

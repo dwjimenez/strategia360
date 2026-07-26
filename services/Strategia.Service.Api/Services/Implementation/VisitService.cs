@@ -212,5 +212,61 @@ namespace  Strategia.Service.Api.Services
 
             return _mapper.Map<List<VisitaDto>>(visitas);
         }
+
+        public async Task<List<VisitaDto>> GetVisitsByFiltersAsync(
+            string tienda,
+            string ciudad,
+            string codigoDignidad,
+            DateTime fechaDesde,
+            DateTime fechaHasta,
+            string? codigosUsuario,
+            string? codigosCenturia,
+            string? codigosTerritorio,
+            bool includeInactive)
+        {
+            if (string.IsNullOrWhiteSpace(tienda))
+                throw new Exception("La tienda es obligatoria.");
+
+            if (string.IsNullOrWhiteSpace(ciudad))
+                throw new Exception("La ciudad es obligatoria.");
+
+            if (string.IsNullOrWhiteSpace(codigoDignidad))
+                throw new Exception("El codigo de dignidad es obligatorio.");
+
+            if (fechaHasta.Date < fechaDesde.Date)
+                throw new Exception("La fecha hasta no puede ser menor a la fecha desde.");
+
+            var listaCodigosUsuario = ParseFilterList(codigosUsuario);
+            var listaCodigosCenturia = ParseFilterList(codigosCenturia);
+            var listaCodigosTerritorio = ParseFilterList(codigosTerritorio);
+
+            var visitas = await _visitaRepository.GetVisitsByFiltersAsync(
+                tienda,
+                ciudad,
+                codigoDignidad,
+                fechaDesde,
+                fechaHasta,
+                listaCodigosUsuario,
+                listaCodigosCenturia,
+                listaCodigosTerritorio,
+                includeInactive);
+
+            return _mapper.Map<List<VisitaDto>>(visitas);
+        }
+
+        private static List<string> ParseFilterList(string? value)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                return new List<string>();
+            }
+
+            return value
+                .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                .Where(x => !string.IsNullOrWhiteSpace(x)
+                    && !string.Equals(x, "null", StringComparison.OrdinalIgnoreCase))
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
+        }
     }
 }

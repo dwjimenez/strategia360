@@ -5,5 +5,6 @@ namespace  Strategia.Service.Api.Services
     public interface IVoteIntentOptionService
     {
         Task<List<VoteIntentOptionGroupDto>> GetByStoreAsync(string tienda, bool includeInactive);
+        Task<List<VoteIntentOptionGroupDto>> GetByStoreAndCityAsync(string tienda, string ciudad, bool includeInactive);
     }
 }

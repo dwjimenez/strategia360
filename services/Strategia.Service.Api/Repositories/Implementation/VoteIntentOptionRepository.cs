@@ -15,8 +15,17 @@ namespace  Strategia.Service.Api.Repositories
         }
 
         public async Task<List<VoteIntentOptionGroupDto>> GetByStoreAsync(string tienda, bool includeInactive)
+            => await GetByStoreAndCityInternalAsync(tienda, null, includeInactive);
+
+        public async Task<List<VoteIntentOptionGroupDto>> GetByStoreAndCityAsync(string tienda, string ciudad, bool includeInactive)
+            => await GetByStoreAndCityInternalAsync(tienda, ciudad, includeInactive);
+
+        private async Task<List<VoteIntentOptionGroupDto>> GetByStoreAndCityInternalAsync(string tienda, string? ciudad, bool includeInactive)
         {
             var normalizedStore = tienda.Trim().ToUpper();
+            var normalizedCity = string.IsNullOrWhiteSpace(ciudad)
+                ? null
+                : ciudad.Trim().ToUpper();
             var groups = new List<VoteIntentOptionGroupDto>();
             var groupsByKey = new Dictionary<string, VoteIntentOptionGroupDto>(StringComparer.OrdinalIgnoreCase);
 
@@ -43,6 +52,7 @@ namespace  Strategia.Service.Api.Repositories
                     ON o.IdIntencionVotoGrupo = g.IdIntencionVotoGrupo
                     AND (@IncludeInactive = 1 OR ISNULL(o.Activo, 1) = 1)
                 WHERE UPPER(LTRIM(RTRIM(g.Tienda))) = @Tienda
+                    AND (@Ciudad IS NULL OR UPPER(LTRIM(RTRIM(g.Ciudad))) = @Ciudad)
                     AND (@IncludeInactive = 1 OR ISNULL(g.Activo, 1) = 1)
                 ORDER BY
                     g.Orden,
@@ -55,6 +65,11 @@ namespace  Strategia.Service.Api.Repositories
             tiendaParameter.ParameterName = "@Tienda";
             tiendaParameter.Value = normalizedStore;
             command.Parameters.Add(tiendaParameter);
+
+            var ciudadParameter = command.CreateParameter();
+            ciudadParameter.ParameterName = "@Ciudad";
+            ciudadParameter.Value = normalizedCity is null ? DBNull.Value : normalizedCity;
+            command.Parameters.Add(ciudadParameter);
 
             var includeInactiveParameter = command.CreateParameter();
             includeInactiveParameter.ParameterName = "@IncludeInactive";
