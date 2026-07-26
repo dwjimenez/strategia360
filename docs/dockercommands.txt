@@ -1,14 +1,14 @@
 d:
-cd D:\workspacepersonal\dfast-seguridad\services
+cd D:\workspacepersonal\strategia360\services
 	
 SEGURIDAD
-docker build  --build-arg environment=qa -t dwjimenez/prueba-hub:dfast-seguridad-v1.0.0 -f DFast.Seguridad.Api\Dockerfile .
-docker push   dwjimenez/prueba-hub:dfast-seguridad-v1.0.0
+docker build  --build-arg environment=qa -t dwjimenez/prueba-hub:strategia-services-v1.0.0 -f Strategia.Service.Api\Dockerfile .
+docker push   dwjimenez/prueba-hub:strategia-services-v1.0.0
 
-docker rm -f dfast-seguridad
+docker rm -f strategia-services
 docker images
 docker image rm -f e679228f737e
-docker run -d --name dfast-seguridad --network makala-local-net -p 4002:8080 --add-host srv-bdd:192.250.231.36 --restart=always dwjimenez/prueba-hub:dfast-seguridad-v1.0.0
+docker run -d --name strategia-services --network makala-local-net -p 5302:8080 --add-host srv-bdd:192.250.231.36 --restart=always dwjimenez/prueba-hub:strategia-services-v1.0.0
 
 
 docker ps -a
