@@ -34,105 +34,76 @@ SELECT v.Tienda, v.CodigoRol, v.NombreRol, v.NivelJerarquico, v.EsComando, 1,
 FROM
 (
     VALUES
-    (@Tienda, 'CONSUL',        'Jefe de CampaÃ±a',      1, 1),
-    (@Tienda, 'GRAL_TIERRA',   'General de Tierra',    2, 1),
-    (@Tienda, 'GRAL_ESTRAT',   'General Estratega',    2, 1),
-    (@Tienda, 'CENTURION',     'CenturiÃ³n',            3, 0),
-    (@Tienda, 'RELATOR',       'Relator',              4, 0),
-    (@Tienda, 'SOLDADO',       'Soldado',              4, 0),
-    (@Tienda, 'EXPLORADOR',    'Explorador',           4, 0)
-) v(Tienda, CodigoRol, NombreRol, NivelJerarquico, EsComando)
-WHERE NOT EXISTS
-(
-    SELECT 1
-    FROM dbo.RolOrganizacional r
-    WHERE r.Tienda = v.Tienda
-      AND r.CodigoRol = v.CodigoRol
-);
-GO
+    ('ADN', 'PEDERNALES', 'DOGOLA',          'COJIMIES', 'SECTOR', 'Dogola',          'COJIMIES', 'DOGOLA',          'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'DOGILITA_ARRIBA', 'COJIMIES', 'SECTOR', 'Dogilita Arriba', 'COJIMIES', 'DOGILITA ARRIBA', 'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'DOGILITA_ABAJO',  'COJIMIES', 'SECTOR', 'Dogilita Abajo',  'COJIMIES', 'DOGILITA ABAJO',  'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'AGUACATAL',       'COJIMIES', 'SECTOR', 'Aguacatal',       'COJIMIES', 'AGUACATAL',       'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'AGUA_FRIA',       'COJIMIES', 'SECTOR', 'Agua Fria',       'COJIMIES', 'AGUA FRIA',       'SIN_CONTACTO'),
 
-/*==============================================================*/
-/* 2. CENTURIAS                                                 */
-/*==============================================================*/
-INSERT INTO dbo.Centuria
-(
-    Tienda, Ciudad, CodigoCenturia, NombreCenturia, ParroquiaPrincipal,
-    Descripcion, MetaContactosSemana, Activo,
-    FechaCreacion, UsuarioCreacion, OficinaCreacion, EstacionCreacion
-)
-SELECT v.Tienda, v.Ciudad, v.CodigoCenturia, v.NombreCenturia, v.ParroquiaPrincipal,
-       v.Descripcion, v.MetaContactosSemana, 1,
-       GETDATE(), 'SEED', 1, 'SCRIPT'
-FROM
-(
-    VALUES
-    ('ADN', 'PEDERNALES', 'PEDERNALES',    'Centuria Pedernales',    'PEDERNALES',   'Casco urbano de Pedernales; 9 circuitos electorales; mayor densidad electoral.', 833),
-    ('ADN', 'PEDERNALES', 'COJIMIES',      'Centuria CojimÃ­es',      'COJIMIES',     'Zona costera y comunidades remotas con acceso mixto vial y fluvial.',              833),
-    ('ADN', 'PEDERNALES', '10_DE_AGOSTO',  'Centuria 10 de Agosto',  '10 DE AGOSTO', 'Zona agropecuaria; necesidades frecuentes de vialidad y riego.',                    833),
-    ('ADN', 'PEDERNALES', 'ATAHUALPA',     'Centuria Atahualpa',     'ATAHUALPA',    'Zona de arraigo natural de la candidata y valor estratÃ©gico territorial.',          833)
-) v(Tienda, Ciudad, CodigoCenturia, NombreCenturia, ParroquiaPrincipal, Descripcion, MetaContactosSemana)
-WHERE NOT EXISTS
-(
-    SELECT 1
-    FROM dbo.Centuria c
-    WHERE c.Tienda = v.Tienda
-      AND c.Ciudad = v.Ciudad
-      AND c.CodigoCenturia = v.CodigoCenturia
-);
-GO
+    ('ADN', 'PEDERNALES', 'COJIMIES',        'COJIMIES', 'SECTOR', 'Cojimies',        'COJIMIES', 'COJIMIES',        'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'CHARCA_LECHUGAL', 'COJIMIES', 'SECTOR', 'Charca de Lechugal', 'COJIMIES', 'CHARCA DE LECHUGAL', 'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'LECHUGAL',        'COJIMIES', 'SECTOR', 'Lechugal',        'COJIMIES', 'LECHUGAL',        'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'CEDRAL',          'COJIMIES', 'SECTOR', 'Cedral',          'COJIMIES', 'CEDRAL',          'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'CARRIZAL',        'COJIMIES', 'SECTOR', 'Carrizal',        'COJIMIES', 'CARRIZAL',        'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'GUIONAL',         'COJIMIES', 'SECTOR', 'Guional',         'COJIMIES', 'GUIONAL',         'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'ACHIOTAL',        'COJIMIES', 'SECTOR', 'Achiotal',        'COJIMIES', 'ACHIOTAL',        'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'JUANANU',         'COJIMIES', 'SECTOR', 'Juananu',         'COJIMIES', 'JUANANU',         'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'PALMAR',          'COJIMIES', 'SECTOR', 'Palmar',          'COJIMIES', 'PALMAR',          'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'LA_VIRGINIA',     'COJIMIES', 'SECTOR', 'La Virginia',     'COJIMIES', 'LA VIRGINIA',     'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'COCOMAR',         'COJIMIES', 'SECTOR', 'Cocomar',         'COJIMIES', 'COCOMAR',         'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'EL_CHURO',        'COJIMIES', 'SECTOR', 'El Churo',        'COJIMIES', 'EL CHURO',        'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'CANAVERAL',       'COJIMIES', 'SECTOR', 'Canaveral',       'COJIMIES', 'CANAVERAL',       'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'LA_BONILLA',      'COJIMIES', 'SECTOR', 'La Bonilla',      'COJIMIES', 'LA BONILLA',      'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'PALANCONA',       'COJIMIES', 'SECTOR', 'Palancona',       'COJIMIES', 'PALANCONA',       'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'CASA_BLANCA',     'COJIMIES', 'SECTOR', 'Casa Blanca',     'COJIMIES', 'CASA BLANCA',     'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'EL_MATE',         'COJIMIES', 'SECTOR', 'El Mate',         'COJIMIES', 'EL MATE',         'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'ZURRONES',        'COJIMIES', 'SECTOR', 'Zurrones',        'COJIMIES', 'ZURRONES',        'SIN_CONTACTO'),
 
-/*==============================================================*/
-/* 3. TERRITORIOS                                               */
-/*==============================================================*/
-INSERT INTO dbo.Territorio
-(
-    Tienda, Ciudad, CodigoTerritorio, CodigoCenturia, TipoTerritorio, NombreTerritorio,
-    Parroquia, Barrio, EstadoCobertura, Activo,
-    FechaCreacion, UsuarioCreacion, OficinaCreacion, EstacionCreacion
-)
-SELECT v.Tienda, v.Ciudad, v.CodigoTerritorio, v.CodigoCenturia, v.TipoTerritorio, v.NombreTerritorio,
-       v.Parroquia, v.Barrio, v.EstadoCobertura, 1,
-       GETDATE(), 'SEED', 1, 'SCRIPT'
-FROM
-(
-    VALUES
-    ('ADN', 'PEDERNALES', 'DOGOLA',                     'COJIMIES',     'SECTOR',   'Dogola',                                      'COJIMIES',     'DOGOLA',              'SIN_CONTACTO'),
-    ('ADN', 'PEDERNALES', 'DOGILITA_ARRIBA',            'COJIMIES',     'SECTOR',   'Dogilita Arriba',                             'COJIMIES',     'DOGILITA ARRIBA',     'SIN_CONTACTO'),
-    ('ADN', 'PEDERNALES', 'DOGILITA_ABAJO',             'COJIMIES',     'SECTOR',   'Dogilita Abajo',                              'COJIMIES',     'DOGILITA ABAJO',      'SIN_CONTACTO'),
-    ('ADN', 'PEDERNALES', 'AGUACATAL',                  'COJIMIES',     'SECTOR',   'Aguacatal',                                   'COJIMIES',     'AGUACATAL',           'SIN_CONTACTO'),
-    ('ADN', 'PEDERNALES', 'AGUA_FRIA',                  'COJIMIES',     'SECTOR',   'Agua Fria',                                   'COJIMIES',     'AGUA FRIA',           'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'SURRONES',        'COJIMIES', 'SECTOR', 'Surrones',        'COJIMIES', 'SURRONES',        'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'SURRONES_PLAYA',  'COJIMIES', 'SECTOR', 'Surrones Playa',  'COJIMIES', 'SURRONES PLAYA',  'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'EL_TORO',         'COJIMIES', 'SECTOR', 'El Toro',         'COJIMIES', 'EL TORO',         'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'CADIAL_SURRONES', 'COJIMIES', 'SECTOR', 'Cadial de Surrones', 'COJIMIES', 'CADIAL DE SURRONES', 'SIN_CONTACTO'),
 
-    ('ADN', 'PEDERNALES', 'COJIMIES',                   'COJIMIES',     'SECTOR',   'Cojimies',                                    'COJIMIES',     'COJIMIES',            'SIN_CONTACTO'),
-    ('ADN', 'PEDERNALES', 'CHARCA_LECHUGAL',            'COJIMIES',     'SECTOR',   'Charca de Lechugal',                          'COJIMIES',     'CHARCA DE LECHUGAL',  'SIN_CONTACTO'),
-    ('ADN', 'PEDERNALES', 'LECHUGAL',                   'COJIMIES',     'SECTOR',   'Lechugal',                                    'COJIMIES',     'LECHUGAL',            'SIN_CONTACTO'),
-    ('ADN', 'PEDERNALES', 'CEDRAL',                     'COJIMIES',     'SECTOR',   'Cedral',                                      'COJIMIES',     'CEDRAL',              'SIN_CONTACTO'),
-    ('ADN', 'PEDERNALES', 'CARRIZAL',                   'COJIMIES',     'SECTOR',   'Carrizal',                                    'COJIMIES',     'CARRIZAL',            'SIN_CONTACTO'),
-    ('ADN', 'PEDERNALES', 'GUIONAL',                    'COJIMIES',     'SECTOR',   'Guional',                                     'COJIMIES',     'GUIONAL',             'SIN_CONTACTO'),
-    ('ADN', 'PEDERNALES', 'ACHIOTAL',                   'COJIMIES',     'SECTOR',   'Achiotal',                                    'COJIMIES',     'ACHIOTAL',            'SIN_CONTACTO'),
-    ('ADN', 'PEDERNALES', 'JUANANU',                    'COJIMIES',     'SECTOR',   'Juananu',                                     'COJIMIES',     'JUANANU',             'SIN_CONTACTO'),
-    ('ADN', 'PEDERNALES', 'PALMAR',                     'COJIMIES',     'SECTOR',   'Palmar',                                      'COJIMIES',     'PALMAR',              'SIN_CONTACTO'),
-    ('ADN', 'PEDERNALES', 'LA_VIRGINIA',                'COJIMIES',     'SECTOR',   'La Virginia',                                 'COJIMIES',     'LA VIRGINIA',         'SIN_CONTACTO'),
-    ('ADN', 'PEDERNALES', 'COCOMAR',                    'COJIMIES',     'SECTOR',   'Cocomar',                                     'COJIMIES',     'COCOMAR',             'SIN_CONTACTO'),
-    ('ADN', 'PEDERNALES', 'EL_CHURO',                   'COJIMIES',     'SECTOR',   'El Churo',                                    'COJIMIES',     'EL CHURO',            'SIN_CONTACTO'),
-    ('ADN', 'PEDERNALES', 'CANAVERAL',                  'COJIMIES',     'SECTOR',   'Canaveral',                                   'COJIMIES',     'CANAVERAL',           'SIN_CONTACTO'),
-    ('ADN', 'PEDERNALES', 'LA_BONILLA',                 'COJIMIES',     'SECTOR',   'La Bonilla',                                  'COJIMIES',     'LA BONILLA',          'SIN_CONTACTO'),
-    ('ADN', 'PEDERNALES', 'PALANCONA',                  'COJIMIES',     'SECTOR',   'Palancona',                                   'COJIMIES',     'PALANCONA',           'SIN_CONTACTO'),
-    ('ADN', 'PEDERNALES', 'CASA_BLANCA',                'COJIMIES',     'SECTOR',   'Casa Blanca',                                 'COJIMIES',     'CASA BLANCA',         'SIN_CONTACTO'),
-    ('ADN', 'PEDERNALES', 'EL_MATE',                    'COJIMIES',     'SECTOR',   'El Mate',                                     'COJIMIES',     'EL MATE',             'SIN_CONTACTO'),
-    ('ADN', 'PEDERNALES', 'ZURRONES',                   'COJIMIES',     'SECTOR',   'Zurrones',                                    'COJIMIES',     'ZURRONES',            'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'MARCOS',          'COJIMIES', 'SECTOR', 'Marcos',          'COJIMIES', 'MARCOS',          'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'MARCO_ARRIBA',    'COJIMIES', 'SECTOR', 'Marco Arriba',    'COJIMIES', 'MARCO ARRIBA',    'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'CANAR',           'COJIMIES', 'SECTOR', 'Canar',           'COJIMIES', 'CANAR',           'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'CHONTAL',         'COJIMIES', 'SECTOR', 'Chontal',         'COJIMIES', 'CHONTAL',         'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'LA_MOCORA',       'COJIMIES', 'SECTOR', 'La Mocora',       'COJIMIES', 'LA MOCORA',       'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'IGUANA',          'COJIMIES', 'SECTOR', 'Iguana',          'COJIMIES', 'IGUANA',          'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'CHEVE_EN_MEDIO',  'COJIMIES', 'SECTOR', 'Cheve en Medio',  'COJIMIES', 'CHEVE EN MEDIO',  'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'MURRASTE',        'COJIMIES', 'SECTOR', 'Murraste',        'COJIMIES', 'MURRASTE',        'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'GUACAMAYO',       'COJIMIES', 'SECTOR', 'Guacamayo',       'COJIMIES', 'GUACAMAYO',       'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'SAN_LUIS',        'COJIMIES', 'SECTOR', 'San Luis',        'COJIMIES', 'SAN LUIS',        'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'PAJAL',           'COJIMIES', 'SECTOR', 'Pajal',           'COJIMIES', 'PAJAL',           'SIN_CONTACTO'),
 
-    ('ADN', 'PEDERNALES', 'SURRONES',                   'COJIMIES',     'SECTOR',   'Surrones',                                   'COJIMIES',     'SURRONES',            'SIN_CONTACTO'),
-    ('ADN', 'PEDERNALES', 'SURRONES_PLAYA',             'COJIMIES',     'SECTOR',   'Surrones Playa',                             'COJIMIES',     'SURRONES PLAYA',      'SIN_CONTACTO'),
-    ('ADN', 'PEDERNALES', 'EL_TORO',                    'COJIMIES',     'SECTOR',   'El Toro',                                    'COJIMIES',     'EL TORO',             'SIN_CONTACTO'),
-    ('ADN', 'PEDERNALES', 'CADIAL_SURRONES',            'COJIMIES',     'SECTOR',   'Cadial de Surrones',                         'COJIMIES',     'CADIAL DE SURRONES',  'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'PAJUY',           'COJIMIES', 'SECTOR', 'Pajuy',           'COJIMIES', 'PAJUY',           'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'CHEVE',           'COJIMIES', 'SECTOR', 'Cheve',           'COJIMIES', 'CHEVE',           'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'MONOS',           'COJIMIES', 'SECTOR', 'Monos',           'COJIMIES', 'MONOS',           'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'TABIAZA',         'COJIMIES', 'SECTOR', 'Tabiaza',         'COJIMIES', 'TABIAZA',         'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'CANDENO',         'COJIMIES', 'SECTOR', 'Candeño',         'COJIMIES', 'CANDENO',         'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'GUABINA',         'COJIMIES', 'SECTOR', 'Guabina',         'COJIMIES', 'GUABINA',         'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'IMBACHE',         'COJIMIES', 'SECTOR', 'Imbache',         'COJIMIES', 'IMBACHE',         'SIN_CONTACTO'),
 
-    ('ADN', 'PEDERNALES', 'MARCOS',                     'COJIMIES',     'SECTOR',   'Marcos',                                     'COJIMIES',     'MARCOS',              'SIN_CONTACTO'),
-    ('ADN', 'PEDERNALES', 'MARCO_ARRIBA',               'COJIMIES',     'SECTOR',   'Marco Arriba',                               'COJIMIES',     'MARCO ARRIBA',        'SIN_CONTACTO'),
-    ('ADN', 'PEDERNALES', 'CANAR',                      'COJIMIES',     'SECTOR',   'Canar',                                      'COJIMIES',     'CANAR',               'SIN_CONTACTO'),
-    ('ADN', 'PEDERNALES', 'CHONTAL',                    'COJIMIES',     'SECTOR',   'Chontal',                                    'COJIMIES',     'CHONTAL',             'SIN_CONTACTO'),
-    ('ADN', 'PEDERNALES', 'LA_MOCORA',                  'COJIMIES',     'SECTOR',   'La Mocora',                                  'COJIMIES',     'LA MOCORA',           'SIN_CONTACTO'),
-    ('ADN', 'PEDERNALES', 'IGUANA',                     'COJIMIES',     'SECTOR',   'Iguana',                                     'COJIMIES',     'IGUANA',              'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'LA_MAREA',        'COJIMIES', 'SECTOR', 'La Marea',        'COJIMIES', 'LA MAREA',        'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'SAN_PEDRO',       'COJIMIES', 'SECTOR', 'San Pedro',       'COJIMIES', 'SAN PEDRO',       'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'CARACOL',         'COJIMIES', 'SECTOR', 'Caracol',         'COJIMIES', 'CARACOL',         'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'CAGOTAL',         'COJIMIES', 'SECTOR', 'Cagotal',         'COJIMIES', 'CAGOTAL',         'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'CACAOTAL',        'COJIMIES', 'SECTOR', 'Cacaotal',        'COJIMIES', 'CACAOTAL',        'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'PAMBILAR',        'COJIMIES', 'SECTOR', 'Pambilar',        'COJIMIES', 'PAMBILAR',        'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'BECHE',           'COJIMIES', 'SECTOR', 'Beche',           'COJIMIES', 'BECHE',           'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'LA_PUNTA',        'COJIMIES', 'SECTOR', 'La Punta',        'COJIMIES', 'LA PUNTA',        'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'LA_PUNTILLA',     'COJIMIES', 'SECTOR', 'La Puntilla',     'COJIMIES', 'LA PUNTILLA',     'SIN_CONTACTO'),
 
+    ('ADN', 'PEDERNALES', 'VALLE_HERMOSO',   'COJIMIES', 'SECTOR', 'Valle Hermoso',   'COJIMIES', 'VALLE HERMOSO',   'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'LOS_BAJOS',       'COJIMIES', 'SECTOR', 'Los Bajos',       'COJIMIES', 'LOS BAJOS',       'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'LA_BASURA',       'COJIMIES', 'SECTOR', 'La Basura',       'COJIMIES', 'LA BASURA',       'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'LA_IGUANA',       'COJIMIES', 'SECTOR', 'La Iguana',       'COJIMIES', 'LA IGUANA',       'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'NUEVA_UNION',     'COJIMIES', 'SECTOR', 'Nueva Union',     'COJIMIES', 'NUEVA UNION',     'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'MACHE',           'COJIMIES', 'SECTOR', 'Mache',           'COJIMIES', 'MACHE',           'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'CHINDUL',         'COJIMIES', 'SECTOR', 'Chindul',         'COJIMIES', 'CHINDUL',         'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'GUASA',           'COJIMIES', 'SECTOR', 'Guasa',           'COJIMIES', 'GUASA',           'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'CHINDUSITO',      'COJIMIES', 'SECTOR', 'Chindusito',      'COJIMIES', 'CHINDUSITO',      'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'AGUA_FRIA',       'COJIMIES', 'SECTOR', 'Agua Fria',       'COJIMIES', 'AGUA FRIA',       'SIN_CONTACTO'),
     ('ADN', 'PEDERNALES', 'PALMAR',                     'PEDERNALES',   'SECTOR',   'Palmar',                                     'PEDERNALES',   'PALMAR',              'SIN_CONTACTO'),
     ('ADN', 'PEDERNALES', 'LA_CABUYA',                  'PEDERNALES',   'SECTOR',   'La Cabuya',                                  'PEDERNALES',   'LA CABUYA',           'SIN_CONTACTO'),
     ('ADN', 'PEDERNALES', 'TABUGA',                     'PEDERNALES',   'SECTOR',   'Tabuga',                                     'PEDERNALES',   'TABUGA',              'SIN_CONTACTO'),
@@ -180,19 +151,53 @@ FROM
     ('ADN', 'PEDERNALES', 'LAS_BALSAS',                 'PEDERNALES',   'SECTOR',   'Las Balsas',                                 'PEDERNALES',   'LAS BALSAS',          'SIN_CONTACTO'),
     ('ADN', 'PEDERNALES', 'SERRANO',                    'PEDERNALES',   'SECTOR',   'Serrano',                                    'PEDERNALES',   'SERRANO',             'SIN_CONTACTO'),
     ('ADN', 'PEDERNALES', 'CHEMERE',                    'PEDERNALES',   'SECTOR',   'Chemere',                                    'PEDERNALES',   'CHEMERE',             'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'LA_CHORRERA',                'PEDERNALES',   'SECTOR',   'La Chorrera',                                'PEDERNALES',   'LA CHORRERA',         'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'MEDIANO_ABAJO',              'PEDERNALES',   'SECTOR',   'Mediano Abajo',                              'PEDERNALES',   'MEDIANO ABAJO',       'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'MEDIANO_ALTO',               'PEDERNALES',   'SECTOR',   'Mediano Alto',                               'PEDERNALES',   'MEDIANO ALTO',        'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'TACHINA',                    'PEDERNALES',   'SECTOR',   'Tachina',                                    'PEDERNALES',   'TACHINA',             'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'LA_FELICIDAD',               'PEDERNALES',   'SECTOR',   'La Felicidad',                               'PEDERNALES',   'LA FELICIDAD',        'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'MORACUMBO',                  'PEDERNALES',   'SECTOR',   'Moracumbo',                                  'PEDERNALES',   'MORACUMBO',           'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'BOCA_DE_VITE',               'PEDERNALES',   'SECTOR',   'Boca de Vite',                               'PEDERNALES',   'BOCA DE VITE',        'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'BABACUY',                    'PEDERNALES',   'SECTOR',   'Babacuy',                                    'PEDERNALES',   'BABACUY',             'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'LAS_BILLEGAS',               'PEDERNALES',   'SECTOR',   'Las Billegas',                               'PEDERNALES',   'LAS BILLEGAS',        'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'CERRO_MAJUMPE',              'PEDERNALES',   'SECTOR',   'Cerro Majumpe',                              'PEDERNALES',   'CERRO MAJUMPE',       'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'PAJALES',                    'PEDERNALES',   'SECTOR',   'Pajales',                                    'PEDERNALES',   'PAJALES',             'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'PUEBLITO',                   'PEDERNALES',   'SECTOR',   'Pueblito',                                   'PEDERNALES',   'PUEBLITO',            'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'ESTERO_SECO',                'PEDERNALES',   'SECTOR',   'Estero Seco',                                'PEDERNALES',   'ESTERO SECO',         'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'LA_MATUTINA',                'PEDERNALES',   'SECTOR',   'La Matutina',                                'PEDERNALES',   'LA MATUTINA',         'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'EL_LIMON',                   'PEDERNALES',   'SECTOR',   'El Limon',                                   'PEDERNALES',   'EL LIMON',            'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'LOS_PATOS',                  'PEDERNALES',   'SECTOR',   'Los Patos',                                  'PEDERNALES',   'LOS PATOS',           'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'EL_AJI',                     'PEDERNALES',   'SECTOR',   'El Aji',                                     'PEDERNALES',   'EL AJI',              'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'EL_PIEDRO',                  'PEDERNALES',   'SECTOR',   'El Piedro',                                  'PEDERNALES',   'EL PIEDRO',           'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'CAÑAVERAL',                  'PEDERNALES',   'SECTOR',   'Cañaveral',                                  'PEDERNALES',   'CAÑAVERAL',           'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'SAN_JUAN',                   'PEDERNALES',   'SECTOR',   'San Juan',                                   'PEDERNALES',   'SAN JUAN',            'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'MATAMBA',                    'PEDERNALES',   'SECTOR',   'Matamba',                                    'PEDERNALES',   'MATAMBA',             'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'LOS_COQUIS',                 'PEDERNALES',   'SECTOR',   'Los Coquis',                                 'PEDERNALES',   'LOS COQUIS',          'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'GUACUAL',                    'PEDERNALES',   'SECTOR',   'Guacual',                                    'PEDERNALES',   'GUACUAL',             'SIN_CONTACTO'),
 
-    ('ADN', 'PEDERNALES', 'PIEDRA_NALUCA',              'ATAHUALPA',    'SECTOR',   'Piedra Naluca',                              'ATAHUALPA',    'PIEDRA NALUCA',       'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'PIEDRA_MALUCA',              'ATAHUALPA',    'SECTOR',   'Piedra Maluca',                              'ATAHUALPA',    'PIEDRA MALUCA',       'SIN_CONTACTO'),
     ('ADN', 'PEDERNALES', 'CADIALES',                   'ATAHUALPA',    'SECTOR',   'Cadiales',                                   'ATAHUALPA',    'CADIALES',            'SIN_CONTACTO'),
     ('ADN', 'PEDERNALES', 'EL_SALADO',                  'ATAHUALPA',    'SECTOR',   'El Salado',                                  'ATAHUALPA',    'EL SALADO',           'SIN_CONTACTO'),
     ('ADN', 'PEDERNALES', 'VALENTIN',                   'ATAHUALPA',    'SECTOR',   'Valentin',                                   'ATAHUALPA',    'VALENTIN',            'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'EL_CURA',                    'ATAHUALPA',    'SECTOR',   'El Cura',                                    'ATAHUALPA',    'EL CURA',             'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'MATA_PALO',                  'ATAHUALPA',    'SECTOR',   'Mata Palo',                                  'ATAHUALPA',    'MATA PALO',           'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'ATAHUALPA',                  'ATAHUALPA',    'SECTOR',   'Atahualpa',                                  'ATAHUALPA',    'ATAHUALPA',           'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'CASTILLO',                   'ATAHUALPA',    'SECTOR',   'Castillo',                                   'ATAHUALPA',    'CASTILLO',            'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'MARIANITO',                  'ATAHUALPA',    'SECTOR',   'Marianito',                                  'ATAHUALPA',    'MARIANITO',           'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'MARIANO',                    'ATAHUALPA',    'SECTOR',   'Mariano',                                    'ATAHUALPA',    'MARIANO',             'SIN_CONTACTO'),
 
-    ('ADN', 'PEDERNALES', 'PIEDRA_MALUCA',              'ATAHUALPA',    'SECTOR',   'Piedra Maluca',                              'ATAHUALPA',    'PIEDRA MALUCA',       'SIN_CONTACTO'),
     ('ADN', 'PEDERNALES', 'PATA_DE_PAJARO',             'ATAHUALPA',    'SECTOR',   'Pata de Pajaro',                             'ATAHUALPA',    'PATA DE PAJARO',      'SIN_CONTACTO'),
     ('ADN', 'PEDERNALES', 'PERALTA',                    'ATAHUALPA',    'SECTOR',   'Peralta',                                    'ATAHUALPA',    'PERALTA',             'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'LA_BODEGA',                  'ATAHUALPA',    'SECTOR',   'La Bodega',                                  'ATAHUALPA',    'LA BODEGA',           'SIN_CONTACTO'),
 
     ('ADN', 'PEDERNALES', 'LOS_PLATOS',                 'ATAHUALPA',    'SECTOR',   'Los Platos',                                 'ATAHUALPA',    'LOS PLATOS',          'SIN_CONTACTO'),
     ('ADN', 'PEDERNALES', 'LA_MUERTE',                  'ATAHUALPA',    'SECTOR',   'La Muerte',                                  'ATAHUALPA',    'LA MUERTE',           'SIN_CONTACTO'),
     ('ADN', 'PEDERNALES', 'PALMAR',                     'ATAHUALPA',    'SECTOR',   'Palmar',                                     'ATAHUALPA',    'PALMAR',              'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'MUCHINE',                    'ATAHUALPA',    'SECTOR',   'Muchine',                                    'ATAHUALPA',    'MUCHINE',             'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'LAS_BRIZAS',                 'ATAHUALPA',    'SECTOR',   'Las Brizas',                                 'ATAHUALPA',    'LAS BRIZAS',          'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'EL_TIGRE',                   'ATAHUALPA',    'SECTOR',   'El Tigre',                                   'ATAHUALPA',    'EL TIGRE',            'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'EL_RETIRO',                  'ATAHUALPA',    'SECTOR',   'El Retiro',                                  'ATAHUALPA',    'EL RETIRO',           'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'LA_MOCORA',                  'ATAHUALPA',    'SECTOR',   'La Mocora',                                  'ATAHUALPA',    'LA MOCORA',           'SIN_CONTACTO'),
 
     ('ADN', 'PEDERNALES', 'DON_PEPE',                   'ATAHUALPA',    'SECTOR',   'Don Pepe',                                   'ATAHUALPA',    'DON PEPE',            'SIN_CONTACTO'),
     ('ADN', 'PEDERNALES', 'CHIAL',                      'ATAHUALPA',    'SECTOR',   'Chial',                                      'ATAHUALPA',    'CHIAL',               'SIN_CONTACTO'),
@@ -202,22 +207,47 @@ FROM
     ('ADN', 'PEDERNALES', 'SAN_JOSE_ARRIBA',            '10_DE_AGOSTO', 'SECTOR',   'San Jose de Arriba',                         '10 DE AGOSTO', 'SAN JOSE DE ARRIBA',  'SIN_CONTACTO'),
     ('ADN', 'PEDERNALES', 'SAN_JOSE_MEDIO',             '10_DE_AGOSTO', 'SECTOR',   'San Jose de Medio',                          '10 DE AGOSTO', 'SAN JOSE DE MEDIO',   'SIN_CONTACTO'),
     ('ADN', 'PEDERNALES', 'SAN_JOSE_ABAJO',             '10_DE_AGOSTO', 'SECTOR',   'San Jose de Abajo',                          '10 DE AGOSTO', 'SAN JOSE DE ABAJO',   'SIN_CONTACTO'),
-    ('ADN', 'PEDERNALES', '10_DE_AGOSTO',               '10_DE_AGOSTO', 'SECTOR',   '10 de Agosto',                               '10 DE AGOSTO', '10 DE AGOSTO',        'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'SAFO',                       '10_DE_AGOSTO', 'SECTOR',   'Safo',                                       '10 DE AGOSTO', 'SAFO',                'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'TOMAS_CHILA',                '10_DE_AGOSTO', 'SECTOR',   'Tomas Chila',                                '10 DE AGOSTO', 'TOMAS CHILA',         'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', '10_DE_AGOSTO',              '10_DE_AGOSTO', 'SECTOR',   '10 de Agosto',                               '10 DE AGOSTO', '10 DE AGOSTO',        'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'SAN_ANTONIO',                '10_DE_AGOSTO', 'SECTOR',   'San Antonio',                                '10 DE AGOSTO', 'SAN ANTONIO',         'SIN_CONTACTO'),
 
     ('ADN', 'PEDERNALES', 'SAN_RAMON',                  '10_DE_AGOSTO', 'SECTOR',   'San Ramon',                                  '10 DE AGOSTO', 'SAN RAMON',           'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'SAN_JOSE',                   '10_DE_AGOSTO', 'SECTOR',   'San Jose',                                   '10 DE AGOSTO', 'SAN JOSE',            'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'BOCA_DE_ESTERO_SECO',        '10_DE_AGOSTO', 'SECTOR',   'Boca de Estero Seco',                        '10 DE AGOSTO', 'BOCA DE ESTERO SECO', 'SIN_CONTACTO'),
     ('ADN', 'PEDERNALES', 'GUINEAL',                    '10_DE_AGOSTO', 'SECTOR',   'Guineal',                                    '10 DE AGOSTO', 'GUINEAL',             'SIN_CONTACTO'),
     ('ADN', 'PEDERNALES', 'AGUA_FRIA',                  '10_DE_AGOSTO', 'SECTOR',   'Agua Fria',                                  '10 DE AGOSTO', 'AGUA FRIA',           'SIN_CONTACTO'),
     ('ADN', 'PEDERNALES', 'LA_HUMEDAD',                 '10_DE_AGOSTO', 'SECTOR',   'La Humedad',                                 '10 DE AGOSTO', 'LA HUMEDAD',          'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'CABEZA_DE_MONO',             '10_DE_AGOSTO', 'SECTOR',   'Cabeza de Mono',                             '10 DE AGOSTO', 'CABEZA DE MONO',      'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'SANTA_MARTHA',               '10_DE_AGOSTO', 'SECTOR',   'Santa Martha',                               '10 DE AGOSTO', 'SANTA MARTHA',        'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'CHOLOTE',                    '10_DE_AGOSTO', 'SECTOR',   'Cholote',                                    '10 DE AGOSTO', 'CHOLOTE',             'SIN_CONTACTO'),
 
-    ('ADN', 'PEDERNALES', 'SANTA_ROSA',                 '10_DE_AGOSTO', 'SECTOR',   'Santa Rosa',                                 '10 DE AGOSTO', 'SANTA ROSA',          'SIN_CONTACTO'),
-    ('ADN', 'PEDERNALES', 'ZAPALLO_ABAJO',              '10_DE_AGOSTO', 'SECTOR',   'Zapallo Abajo',                              '10 DE AGOSTO', 'ZAPALLO ABAJO',       'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'SANTA_ROSA_10A',             '10_DE_AGOSTO', 'SECTOR',   'Santa Rosa',                                 '10 DE AGOSTO', 'SANTA ROSA',          'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'ZAPALLAL_ABAJO',             '10_DE_AGOSTO', 'SECTOR',   'Zapallal Abajo',                             '10 DE AGOSTO', 'ZAPALLAL ABAJO',      'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'ZAPALLAL',                   '10_DE_AGOSTO', 'SECTOR',   'Zapallal',                                   '10 DE AGOSTO', 'ZAPALLAL',            'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'MAURICIO',                   '10_DE_AGOSTO', 'SECTOR',   'Mauricio',                                   '10 DE AGOSTO', 'MAURICIO',            'SIN_CONTACTO'),
     ('ADN', 'PEDERNALES', 'TAVIZA',                     '10_DE_AGOSTO', 'SECTOR',   'Taviza',                                     '10 DE AGOSTO', 'TAVIZA',              'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'TWINIZA',                    '10_DE_AGOSTO', 'SECTOR',   'Twiniza',                                    '10 DE AGOSTO', 'TWINIZA',             'SIN_CONTACTO'),
     ('ADN', 'PEDERNALES', 'EL_JORDAN',                  '10_DE_AGOSTO', 'SECTOR',   'El Jordan',                                  '10 DE AGOSTO', 'EL JORDAN',           'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'CORDILLERA_DE_TABIAZA',      '10_DE_AGOSTO', 'SECTOR',   'Cordillera de Tabiaza',                      '10 DE AGOSTO', 'CORDILLERA DE TABIAZA', 'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'TRES_ESQUINAS',              '10_DE_AGOSTO', 'SECTOR',   'Tres Esquinas',                              '10 DE AGOSTO', 'TRES ESQUINAS',       'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'SAN_FRANCISCO',              '10_DE_AGOSTO', 'SECTOR',   'San Francisco',                              '10 DE AGOSTO', 'SAN FRANCISCO',       'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'EL_MICO',                    '10_DE_AGOSTO', 'SECTOR',   'El Mico',                                    '10 DE AGOSTO', 'EL MICO',             'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'VACA_DE_MONTE',              '10_DE_AGOSTO', 'SECTOR',   'Vaca de Monte',                              '10 DE AGOSTO', 'VACA DE MONTE',       'SIN_CONTACTO'),
 
     ('ADN', 'PEDERNALES', 'LA_BELLA_DE_TAVIZA',         '10_DE_AGOSTO', 'SECTOR',   'La Bella de Taviza',                         '10 DE AGOSTO', 'LA BELLA DE TAVIZA',  'SIN_CONTACTO'),
     ('ADN', 'PEDERNALES', 'BOCA_DE_TIGRE',              '10_DE_AGOSTO', 'SECTOR',   'Boca de Tigre',                              '10 DE AGOSTO', 'BOCA DE TIGRE',       'SIN_CONTACTO'),
     ('ADN', 'PEDERNALES', 'SANTA_TEREZA',               '10_DE_AGOSTO', 'SECTOR',   'Santa Tereza',                               '10 DE AGOSTO', 'SANTA TEREZA',        'SIN_CONTACTO'),
-    ('ADN', 'PEDERNALES', 'LA_GLORIA',                  '10_DE_AGOSTO', 'SECTOR',   'La Gloria',                                  '10 DE AGOSTO', 'LA GLORIA',           'SIN_CONTACTO')
+    ('ADN', 'PEDERNALES', 'LA_GLORIA',                  '10_DE_AGOSTO', 'SECTOR',   'La Gloria',                                  '10 DE AGOSTO', 'LA GLORIA',           'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'LAS_CANAS',                  '10_DE_AGOSTO', 'SECTOR',   'Las Ca?as',                                  '10 DE AGOSTO', 'LAS CA?AS',           'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'EL_MATE',                    '10_DE_AGOSTO', 'SECTOR',   'El Mate',                                    '10 DE AGOSTO', 'EL MATE',             'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'PELIGRO',                    '10_DE_AGOSTO', 'SECTOR',   'Peligro',                                    '10 DE AGOSTO', 'PELIGRO',             'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'CHAMACO',                    '10_DE_AGOSTO', 'SECTOR',   'Chamaco',                                    '10 DE AGOSTO', 'CHAMACO',             'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'PRUDENCIA',                  '10_DE_AGOSTO', 'SECTOR',   'Prudencia',                                  '10 DE AGOSTO', 'PRUDENCIA',           'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'PERICHICO',                  '10_DE_AGOSTO', 'SECTOR',   'Perichico',                                  '10 DE AGOSTO', 'PERICHICO',           'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'TROPEZAN',                   '10_DE_AGOSTO', 'SECTOR',   'Tropezan',                                   '10 DE AGOSTO', 'TROPEZAN',            'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'TABIAZA_EN_MEDIO',           '10_DE_AGOSTO', 'SECTOR',   'Tabiaza en Medio',                           '10 DE AGOSTO', 'TABIAZA EN MEDIO',    'SIN_CONTACTO'),
+    ('ADN', 'PEDERNALES', 'TABIAZA_ABAJO',              '10_DE_AGOSTO', 'SECTOR',   'Tabiaza Abajo',                              '10 DE AGOSTO', 'TABIAZA ABAJO',       'SIN_CONTACTO')
 ) v(Tienda, Ciudad, CodigoTerritorio, CodigoCenturia, TipoTerritorio, NombreTerritorio, Parroquia, Barrio, EstadoCobertura)
 WHERE NOT EXISTS
 (
@@ -890,5 +920,6 @@ GO
 
 PRINT 'Carga inicial completada.';
 GO
+
 
 

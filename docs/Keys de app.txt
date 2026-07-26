@@ -1,0 +1,17 @@
+What is your first and last name?
+  [Makala Edge]:  Makala Edge
+What is the name of your organizational unit?
+  [Makala]:  Makala
+What is the name of your organization?
+  [Makala]:  Makala
+What is the name of your City or Locality?
+  [Quito]:  Quito
+What is the name of your State or Province?
+  [Pichincha]:  Pichincha
+What is the two-letter country code for this unit?
+  [EC]:  EC
+Is CN=Makala Edge, OU=Makala, O=Makala, L=Quito, ST=Pichincha, C=EC correct?
+  [no]:  yes
+
+
+Password Strategia3602026

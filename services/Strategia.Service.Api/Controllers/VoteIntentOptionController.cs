@@ -17,4 +17,11 @@ public class VoteIntentOptionController : ControllerBase
     [HttpGet("getbystore")]
     public async Task<IActionResult> GetByStore([FromQuery] string tienda, [FromQuery] bool includeInactive = false)
         => Ok(await _intencionVotoOpcionService.GetByStoreAsync(tienda, includeInactive));
+
+    [HttpGet("getbystoreandcity")]
+    public async Task<IActionResult> GetByStoreAndCity(
+        [FromQuery] string tienda,
+        [FromQuery] string ciudad,
+        [FromQuery] bool includeInactive = false)
+        => Ok(await _intencionVotoOpcionService.GetByStoreAndCityAsync(tienda, ciudad, includeInactive));
 }

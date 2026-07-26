@@ -51,4 +51,26 @@ public class VisitController : ControllerBase
         [FromQuery] DateTime fechaHasta,
         [FromQuery] bool includeInactive = false)
         => Ok(await _visitaService.GetVisitsByUserAndDateRangeAsync(tienda, codigoUsuario, fechaDesde, fechaHasta, includeInactive));
+
+    [HttpGet("getvisitsbyfilters")]
+    public async Task<IActionResult> GetVisitsByFilters(
+        [FromQuery] string tienda,
+        [FromQuery] string ciudad,
+        [FromQuery] string codigoDignidad,
+        [FromQuery] DateTime fechaDesde,
+        [FromQuery] DateTime fechaHasta,
+        [FromQuery] string? codigosUsuario,
+        [FromQuery] string? codigosCenturia,
+        [FromQuery] string? codigosTerritorio,
+        [FromQuery] bool includeInactive = false)
+        => Ok(await _visitaService.GetVisitsByFiltersAsync(
+            tienda,
+            ciudad,
+            codigoDignidad,
+            fechaDesde,
+            fechaHasta,
+            codigosUsuario,
+            codigosCenturia,
+            codigosTerritorio,
+            includeInactive));
 }
